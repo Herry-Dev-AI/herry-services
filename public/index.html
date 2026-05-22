@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herry Dev - AI & Browser Automation Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Herry<span class="logo-accent">Dev</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="hero-tag">AI & Automation Expert</p>
+          <h1>I Automate Your <span class="gradient-text">Boring Tasks</span> With AI</h1>
+          <p>Stop wasting hours on repetitive browser work and manual data processing. I build custom AI-powered automation that does the clicking, typing, and thinking for you.</p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn btn-primary">Hire Me</a>
+            <a href="#demo" class="btn btn-outline">Try AI Demo</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="code-card">
+            <div class="code-header"><span></span><span></span><span></span></div>
+            <pre><code><span class="kw">await</span> page.goto(<span class="str">'https://example.com'</span>)
+<span class="kw">await</span> page.fill(<span class="str">'#form'</span>, data)
+<span class="kw">const</span> result = <span class="kw">await</span> AI.analyze(data)
+<span class="kw">await</span> page.saveResult(result)
+<span class="comment">// Done. You saved 3 hours.</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title">What I <span class="gradient-text">Do</span></h2>
+      <p class="section-sub">Two core services, endless possibilities</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🤖</div>
+          <h3>AI Automation</h3>
+          <p>Connect AI to your tools and workflows. Automate customer support, content generation, data processing, and reporting.</p>
+          <ul class="service-features">
+            <li>AI customer support bots</li>
+            <li>Content generation pipelines</li>
+            <li>Document analysis & summarization</li>
+            <li>Custom MCP server integration</li>
+            <li>API integration (Slack, Notion, Sheets)</li>
+          </ul>
+        </div>
+        <div class="service-card service-card-alt">
+          <div class="service-icon">🌐</div>
+          <h3>Browser Automation</h3>
+          <p>Automate any browser task: login, navigate, fill forms, scrape data, take screenshots — anything you do in a browser.</p>
+          <ul class="service-features">
+            <li>Web scraping & data extraction</li>
+            <li>Form filling & submission</li>
+            <li>Price & competitor monitoring</li>
+            <li>E-commerce product upload</li>
+            <li>Complex multi-step workflows</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tech-stack">
+        <span>Tech:</span>
+        <span>Python</span>
+        <span>Node.js</span>
+        <span>Playwright</span>
+        <span>Claude API</span>
+        <span>MCP Protocol</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Recent <span class="gradient-text">Work</span></h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <div class="portfolio-img" style="background:#1a1a2e">
+            <div class="portfolio-placeholder">
+              <span class="pf-icon">🔄</span>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h4>RPS Database Migration</h4>
+            <p>Automated login, navigation, form filling, and screenshot capture for a complex database migration dashboard.</p>
+            <div class="portfolio-tags">
+              <span>Playwright</span>
+              <span>Node.js</span>
+              <span>Chrome DevTools</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-img" style="background:#16213e">
+            <div class="portfolio-placeholder">
+              <span class="pf-icon">🔌</span>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h4>SSH MCP Server</h4>
+            <p>Built an MCP protocol server for remote SSH command execution, fully integrated with AI assistants.</p>
+            <div class="portfolio-tags">
+              <span>Python</span>
+              <span>MCP</span>
+              <span>SSH</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="portfolio-img" style="background:#0f3460">
+            <div class="portfolio-placeholder">
+              <span class="pf-icon">💬</span>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <h4>AI Chat Interface</h4>
+            <p>Full-stack AI chat application with real-time responses, connected to DeepSeek/Claude API.</p>
+            <div class="portfolio-tags">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>AI API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live AI Demo -->
+  <section class="demo" id="demo">
+    <div class="container">
+      <h2 class="section-title">Live AI <span class="gradient-text">Demo</span></h2>
+      <p class="section-sub">Try it yourself — this is exactly the kind of AI integration I build</p>
+      <div class="demo-container">
+        <div class="demo-chat" id="demoChat">
+          <div class="demo-msg bot">
+            <div class="demo-avatar">AI</div>
+            <div class="demo-bubble">Hi! I'm a live AI demo. Ask me anything — code, writing, analysis, or just chat. This is the same API I integrate for clients.</div>
+          </div>
+        </div>
+        <div class="demo-input">
+          <input type="text" id="demoInput" placeholder="Ask me anything..." maxlength="2000">
+          <button id="demoSend">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple <span class="gradient-text">Pricing</span></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="price">$100<span>/project</span></div>
+          <ul>
+            <li>✓ Simple single-task automation</li>
+            <li>✓ One API integration</li>
+            <li>✓ 2-3 day delivery</li>
+            <li>✓ 3 days support</li>
+            <li>✗ Multi-step workflows</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Order Now</a>
+        </div>
+        <div class="pricing-card pricing-featured">
+          <div class="popular">Most Popular</div>
+          <h3>Standard</h3>
+          <div class="price">$250<span>/project</span></div>
+          <ul>
+            <li>✓ Multi-page/step automation</li>
+            <li>✓ Login & session handling</li>
+            <li>✓ 3-5 day delivery</li>
+            <li>✓ 7 days support</li>
+            <li>✓ Error handling & logging</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Order Now</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <div class="price">$500+<span>/project</span></div>
+          <ul>
+            <li>✓ Complex multi-system automation</li>
+            <li>✓ AI integration + automation</li>
+            <li>✓ 7-14 day delivery</li>
+            <li>✓ 30 days support</li>
+            <li>✓ Scheduling & monitoring</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+      <p class="section-sub">Tell me about your project and I'll get back to you within 24 hours</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="5" placeholder="Describe your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 HerryDev. AI & Browser Automation Services.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
