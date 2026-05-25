@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Demo - AutoForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='8' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='8' cy='24' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%231e2b4f'/%3E%3Cline x1='16' y1='12' x2='8' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='12' x2='24' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" aria-hidden="true">
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+        </svg>
+        Auto<span class="logo-accent">Forge</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="demo.html" class="active">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 data-animate>Live <span class="gradient-text">Demo</span></h1>
+      <p data-animate data-delay="1">Try the AI integration yourself — powered by the same API used in production projects</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="demo-container" data-animate data-delay="1">
+        <div class="demo-chat" id="demoChat">
+          <div class="demo-msg bot">
+            <div class="demo-avatar"><i class="fas fa-bolt" style="font-size:12px"></i></div>
+            <div class="demo-bubble">Hi! I'm a live AI demo. Ask me anything — code, analysis, writing, or just chat. This is the same API I integrate for clients.</div>
+          </div>
+        </div>
+        <div class="demo-input">
+          <input type="text" id="demoInput" placeholder="Type a message..." maxlength="2000">
+          <button id="demoSend">Send <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="cta-section" data-animate>
+        <h2>Like What You See?</h2>
+        <p>This is the same AI API I integrate into client projects. Let's build something for you.</p>
+        <a href="index.html#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Start a Project</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:hello@AutoForge.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2026 AutoForge. AI-Powered Automation.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - AutoForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='8' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='8' cy='24' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%231e2b4f'/%3E%3Cline x1='16' y1='12' x2='8' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='12' x2='24' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" aria-hidden="true">
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+        </svg>
+        Auto<span class="logo-accent">Forge</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 data-animate>Simple <span class="gradient-text">Pricing</span></h1>
+      <p data-animate data-delay="1">Fixed-price automation packages — no hidden fees, no surprises</p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section>
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="pricing-card" data-animate data-delay="1">
+          <div class="pricing-header">
+            <span class="pricing-name">Quick Script</span>
+            <div class="pricing-amount">$299</div>
+            <div class="pricing-duration">one-time</div>
+          </div>
+          <div class="pricing-body">
+            <p class="pricing-desc">Perfect for simple, single-task automations that save you time immediately.</p>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Single workflow automation</li>
+              <li><i class="fas fa-check"></i> One website or data source</li>
+              <li><i class="fas fa-check"></i> Basic error handling & logging</li>
+              <li><i class="fas fa-check"></i> Delivery in 24–48 hours</li>
+              <li><i class="fas fa-check"></i> 7 days support included</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured" data-animate data-delay="2">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-header">
+            <span class="pricing-name">Standard</span>
+            <div class="pricing-amount">$799</div>
+            <div class="pricing-duration">one-time</div>
+          </div>
+          <div class="pricing-body">
+            <p class="pricing-desc">Multi-step workflows that handle complex processes across multiple platforms.</p>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Multi-step workflow automation</li>
+              <li><i class="fas fa-check"></i> Multiple websites or data sources</li>
+              <li><i class="fas fa-check"></i> Advanced error handling & retries</li>
+              <li><i class="fas fa-check"></i> Scheduled execution (cron)</li>
+              <li><i class="fas fa-check"></i> Dashboard or report output</li>
+              <li><i class="fas fa-check"></i> 30 days support included</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+        </div>
+
+        <div class="pricing-card" data-animate data-delay="3">
+          <div class="pricing-header">
+            <span class="pricing-name">Enterprise</span>
+            <div class="pricing-amount">Custom</div>
+            <div class="pricing-duration">quote</div>
+          </div>
+          <div class="pricing-body">
+            <p class="pricing-desc">Large-scale automation with ongoing maintenance, monitoring, and priority support.</p>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Complex multi-system integration</li>
+              <li><i class="fas fa-check"></i> Custom MCP server development</li>
+              <li><i class="fas fa-check"></i> Priority support & maintenance</li>
+              <li><i class="fas fa-check"></i> Monitoring & alerting setup</li>
+              <li><i class="fas fa-check"></i> Team training & documentation</li>
+              <li><i class="fas fa-check"></i> Ongoing updates & optimization</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Info -->
+  <section class="section-alt">
+    <div class="container">
+      <h2 class="section-title" data-animate>What's <span class="gradient-text">Included</span></h2>
+      <p class="section-sub" data-animate data-delay="1">Every automation project comes with these guarantees</p>
+      <div class="features-grid" style="max-width:720px">
+        <div class="feature-card" data-animate data-delay="2">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Production-Ready Code</h3>
+          <p>Error handling, logging, and security best practices built into every automation from day one.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="2">
+          <div class="feature-icon"><i class="fas fa-sync"></i></div>
+          <h3>Free Bug Fixes</h3>
+          <p>If something breaks during the support period, I fix it at no extra cost. No questions asked.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="3">
+          <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+          <h3>Full Documentation</h3>
+          <p>Clear documentation covering setup, usage, configuration, and troubleshooting for your team.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="3">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>Direct Support</h3>
+          <p>Message me anytime during the support period. I typically respond within 2–4 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:hello@AutoForge.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2026 AutoForge. AI-Powered Automation.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

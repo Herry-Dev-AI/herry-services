@@ -1,28 +1,116 @@
-// Mobile menu
-document.getElementById('menuBtn').addEventListener('click', () => {
-  const links = document.querySelector('.nav-links');
-  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
-  if (links.style.display === 'flex') {
-    links.style.flexDirection = 'column';
-    links.style.position = 'absolute';
-    links.style.top = '64px';
-    links.style.left = '0';
-    links.style.right = '0';
-    links.style.background = '#0a0a0f';
-    links.style.padding = '20px';
-    links.style.borderBottom = '1px solid #1a1a2e';
-  }
+// ===========================================
+// Vanta.TOPOLOGY 3D Animated Background
+// ===========================================
+if (typeof VANTA !== 'undefined') {
+  VANTA.TOPOLOGY({
+    el: '#vanta-hero',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.50,
+    scaleMobile: 1.00,
+    color: 0x00b8d4,
+    backgroundColor: 0xf8f6f0
+  });
+}
+
+// ===========================================
+// AOS Scroll Animations
+// ===========================================
+if (typeof AOS !== 'undefined') {
+  AOS.init({
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 60
+  });
+}
+
+// ===========================================
+// Mobile Menu
+// ===========================================
+const menuBtn = document.getElementById('menuBtn');
+const mobileOverlay = document.getElementById('mobileOverlay');
+const body = document.body;
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  body.classList.toggle('mobile-open');
+  mobileOverlay.classList.toggle('open');
+  menuBtn.innerHTML = body.classList.contains('mobile-open')
+    ? '<i class="fas fa-times"></i>'
+    : '<i class="fas fa-bars"></i>';
 });
 
-// Demo chat
+mobileOverlay.addEventListener('click', closeMobile);
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMobile));
+
+function closeMobile() {
+  body.classList.remove('mobile-open');
+  mobileOverlay.classList.remove('open');
+  menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+}
+
+// ===========================================
+// Navbar scroll & progress bar
+// ===========================================
+const scrollProgress = document.getElementById('scrollProgress');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  if (scrollProgress) {
+    const h = document.documentElement;
+    const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+    scrollProgress.style.width = pct + '%';
+  }
+}, { passive: true });
+
+// ===========================================
+// Button Ripple
+// ===========================================
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', function (e) {
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.cssText = `left:${e.clientX - rect.left}px;top:${e.clientY - rect.top}px;width:${size}px;height:${size}px`;
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+// ===========================================
+// FAQ Accordion
+// ===========================================
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+    }
+  });
+});
+
+// ===========================================
+// Demo Chat
+// ===========================================
 const demoChat = document.getElementById('demoChat');
 const demoInput = document.getElementById('demoInput');
 const demoSend = document.getElementById('demoSend');
 
-demoInput.addEventListener('keydown', e => {
-  if (e.key === 'Enter') sendDemo();
-});
-demoSend.addEventListener('click', sendDemo);
+if (demoInput && demoSend) {
+  demoInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendDemo();
+  });
+  demoSend.addEventListener('click', sendDemo);
+}
 
 async function sendDemo() {
   const text = demoInput.value.trim();
@@ -31,7 +119,7 @@ async function sendDemo() {
   appendDemoMsg(text, 'user');
   demoInput.value = '';
   demoSend.disabled = true;
-  demoSend.textContent = '...';
+  demoSend.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
   const loadingId = appendDemoLoading();
 
@@ -49,25 +137,31 @@ async function sendDemo() {
     appendDemoMsg('Network error. Is the server running?', 'bot');
   } finally {
     demoSend.disabled = false;
-    demoSend.textContent = 'Send';
+    demoSend.innerHTML = 'Send <i class="fas fa-arrow-right"></i>';
   }
 }
 
 function appendDemoMsg(text, role) {
   const div = document.createElement('div');
   div.className = `demo-msg ${role}`;
-  div.innerHTML = `<div class="demo-avatar">${role === 'user' ? 'You' : 'AI'}</div><div class="demo-bubble">${escapeHtml(text)}</div>`;
-  demoChat.appendChild(div);
-  demoChat.scrollTop = demoChat.scrollHeight;
+  div.innerHTML = `
+    <div class="demo-avatar">${role === 'bot' ? '<i class="fas fa-bolt" style="font-size:12px"></i>' : 'You'}</div>
+    <div class="demo-bubble">${escapeHtml(text)}</div>`;
+  if (demoChat) {
+    demoChat.appendChild(div);
+    demoChat.scrollTop = demoChat.scrollHeight;
+  }
 }
 
 function appendDemoLoading() {
   const div = document.createElement('div');
-  div.className = 'demo-msg bot typing';
+  div.className = 'demo-msg bot';
   div.id = 'demo-loading';
-  div.innerHTML = `<div class="demo-avatar">AI</div><div class="demo-bubble"></div>`;
-  demoChat.appendChild(div);
-  demoChat.scrollTop = demoChat.scrollHeight;
+  div.innerHTML = `<div class="demo-avatar"><i class="fas fa-bolt" style="font-size:12px"></i></div><div class="demo-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+  if (demoChat) {
+    demoChat.appendChild(div);
+    demoChat.scrollTop = demoChat.scrollHeight;
+  }
   return 'demo-loading';
 }
 
@@ -82,27 +176,32 @@ function escapeHtml(text) {
   return d.innerHTML;
 }
 
-// Contact form
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = e.target.querySelector('button');
-  btn.disabled = true; btn.textContent = 'Sending...';
-  const data = {
-    name: document.getElementById('name').value,
-    email: document.getElementById('email').value,
-    message: document.getElementById('message').value,
-  };
-  try {
-    await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    btn.textContent = 'Sent! ✅';
-    e.target.reset();
-    setTimeout(() => { btn.textContent = 'Send Message'; btn.disabled = false; }, 2000);
-  } catch {
-    btn.textContent = 'Failed, try again';
-    btn.disabled = false;
-  }
-});
+// ===========================================
+// Contact Form
+// ===========================================
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          message: document.getElementById('message').value,
+        }),
+      });
+      btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+      e.target.reset();
+      setTimeout(() => { btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message'; btn.disabled = false; }, 2000);
+    } catch {
+      btn.innerHTML = 'Failed, try again';
+      btn.disabled = false;
+    }
+  });
+}

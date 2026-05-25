@@ -3,244 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Herry Dev - AI & Browser Automation Services</title>
+  <title>AutoForge - AI-Powered Browser Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='8' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='8' cy='24' r='4' fill='%231e2b4f'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%231e2b4f'/%3E%3Cline x1='16' y1='12' x2='8' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='12' x2='24' y2='20' stroke='%2322d3ee' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo">Herry<span class="logo-accent">Dev</span></a>
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon" aria-hidden="true">
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+        </svg>
+        Auto<span class="logo-accent">Forge</span></a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
       </div>
-      <button class="menu-btn" id="menuBtn">☰</button>
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
+  <!-- Hero with Vanta.js 3D background -->
+  <section class="hero" id="vanta-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-aos="fade-down" data-aos-duration="600">
+        <span class="dot"></span>
+        Powered by Claude & DeepSeek API
+      </div>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+        <span class="gradient-text">Turn Repetitive Browser Tasks Into Automated Workflows</span>
+      </h1>
+      <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
+        I build custom AI-powered automation that handles the clicking, scraping, and data processing for you. From simple scripts to complex multi-step workflows — deployed in hours, not weeks.
+      </p>
+      <div class="hero-btns" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300">
+        <a href="contact.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Start a Project</a>
+        <a href="demo.html" class="btn btn-secondary"><i class="fas fa-play"></i> Try Live Demo</a>
+      </div>
+    </div>
+    <div class="hero-stats" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">
+      <div class="hero-stat"><div class="num">50+</div><div class="label">Automations Built</div></div>
+      <div class="hero-stat"><div class="num">98%</div><div class="label">Success Rate</div></div>
+      <div class="hero-stat"><div class="num">24h</div><div class="label">Avg Delivery</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="label">Client Satisfaction</div></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section-alt" id="how-it-works">
     <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <p class="hero-tag">AI & Automation Expert</p>
-          <h1>I Automate Your <span class="gradient-text">Boring Tasks</span> With AI</h1>
-          <p>Stop wasting hours on repetitive browser work and manual data processing. I build custom AI-powered automation that does the clicking, typing, and thinking for you.</p>
-          <div class="hero-btns">
-            <a href="#contact" class="btn btn-primary">Hire Me</a>
-            <a href="#demo" class="btn btn-outline">Try AI Demo</a>
-          </div>
+      <h2 class="section-title" data-aos="fade-up">How It <span class="gradient-text">Works</span></h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">From idea to automation in three simple steps</p>
+      <div class="steps">
+        <div class="step" data-aos="zoom-in" data-aos-delay="200">
+          <div class="step-num">1</div>
+          <h3>Describe Your Workflow</h3>
+          <p>Tell me about the repetitive task you want automated — data entry, web scraping, reporting, or any browser-based process you do manually.</p>
         </div>
-        <div class="hero-visual">
-          <div class="code-card">
-            <div class="code-header"><span></span><span></span><span></span></div>
-            <pre><code><span class="kw">await</span> page.goto(<span class="str">'https://example.com'</span>)
-<span class="kw">await</span> page.fill(<span class="str">'#form'</span>, data)
-<span class="kw">const</span> result = <span class="kw">await</span> AI.analyze(data)
-<span class="kw">await</span> page.saveResult(result)
-<span class="comment">// Done. You saved 3 hours.</span></code></pre>
-          </div>
+        <div class="step" data-aos="zoom-in" data-aos-delay="300">
+          <div class="step-num">2</div>
+          <h3>I Build The Automation</h3>
+          <p>Using Playwright, AI APIs, and MCP protocols, I create a robust, production-ready automation tailored to your exact workflow and tools.</p>
+        </div>
+        <div class="step" data-aos="zoom-in" data-aos-delay="400">
+          <div class="step-num">3</div>
+          <h3>Deploy & Save Time</h3>
+          <p>You get a reliable automation that runs on your schedule. Hours of manual work become minutes — every single day. Support included.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="services" id="services">
+  <!-- Services Preview -->
+  <section id="services">
     <div class="container">
-      <h2 class="section-title">What I <span class="gradient-text">Do</span></h2>
-      <p class="section-sub">Two core services, endless possibilities</p>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🤖</div>
-          <h3>AI Automation</h3>
-          <p>Connect AI to your tools and workflows. Automate customer support, content generation, data processing, and reporting.</p>
-          <ul class="service-features">
-            <li>AI customer support bots</li>
-            <li>Content generation pipelines</li>
-            <li>Document analysis & summarization</li>
-            <li>Custom MCP server integration</li>
-            <li>API integration (Slack, Notion, Sheets)</li>
-          </ul>
+      <h2 class="section-title" data-aos="fade-up">What I <span class="gradient-text">Build</span></h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">End-to-end automation solutions tailored to your workflow</p>
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-right" data-aos-delay="200">
+          <div class="feature-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI-Powered Automation</h3>
+          <p>Connect AI to your tools — automate customer support, content generation, data processing, and reporting with intelligent agents.</p>
+          <div class="feature-tags"><span>Claude API</span><span>OpenAI</span><span>MCP Protocol</span></div>
         </div>
-        <div class="service-card service-card-alt">
-          <div class="service-icon">🌐</div>
+        <div class="feature-card" data-aos="fade-left" data-aos-delay="200">
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
           <h3>Browser Automation</h3>
-          <p>Automate any browser task: login, navigate, fill forms, scrape data, take screenshots — anything you do in a browser.</p>
-          <ul class="service-features">
-            <li>Web scraping & data extraction</li>
-            <li>Form filling & submission</li>
-            <li>Price & competitor monitoring</li>
-            <li>E-commerce product upload</li>
-            <li>Complex multi-step workflows</li>
-          </ul>
+          <p>Login, navigate, fill forms, scrape data, capture screenshots — any browser-based workflow automated end to end with Playwright or Puppeteer.</p>
+          <div class="feature-tags"><span>Playwright</span><span>Puppeteer</span><span>Node.js</span></div>
         </div>
-      </div>
-      <div class="tech-stack">
-        <span>Tech:</span>
-        <span>Python</span>
-        <span>Node.js</span>
-        <span>Playwright</span>
-        <span>Claude API</span>
-        <span>MCP Protocol</span>
+        <div class="feature-card" data-aos="fade-right" data-aos-delay="300">
+          <div class="feature-icon"><i class="fas fa-plug"></i></div>
+          <h3>Custom MCP Servers</h3>
+          <p>Give AI assistants direct access to your internal tools, databases, and CLI through custom MCP protocol servers — secure and fully controlled.</p>
+          <div class="feature-tags"><span>Python</span><span>Node.js</span><span>SSH</span></div>
+        </div>
+        <div class="feature-card" data-aos="fade-left" data-aos-delay="300">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Data Pipeline Automation</h3>
+          <p>Extract, transform, and load data across your systems. Automate reporting, monitoring, data migration, and sync between platforms.</p>
+          <div class="feature-tags"><span>ETL</span><span>REST APIs</span><span>SQL</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Portfolio -->
-  <section class="portfolio" id="portfolio">
+  <section class="section-alt" id="portfolio">
     <div class="container">
-      <h2 class="section-title">Recent <span class="gradient-text">Work</span></h2>
-      <div class="portfolio-grid">
-        <div class="portfolio-card">
-          <div class="portfolio-img" style="background:#1a1a2e">
-            <div class="portfolio-placeholder">
-              <span class="pf-icon">🔄</span>
-            </div>
+      <h2 class="section-title" data-aos="fade-up">Recent <span class="gradient-text">Projects</span></h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">Real automation solutions delivered for production use</p>
+      <div class="projects-grid">
+        <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-img" style="background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 50%, #0d1f33 100%); display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 400 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;">
+              <defs>
+                <linearGradient id="dbGrad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.2"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.5"/></linearGradient>
+                <linearGradient id="dbGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.2"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0.5"/></linearGradient>
+              </defs>
+              <!-- Left DB cylinder -->
+              <ellipse cx="85" cy="55" rx="42" ry="12" fill="url(#dbGrad1)" stroke="#22d3ee" stroke-width="1.5"/>
+              <path d="M43 55 L43 135 C43 147 127 147 127 135 L127 55" fill="url(#dbGrad1)" stroke="#22d3ee" stroke-width="1.5" fill-opacity="0.3"/>
+              <path d="M43 135 C43 147 127 147 127 135" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+              <!-- Left DB tables -->
+              <rect x="58" y="68" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.45"/>
+              <rect x="90" y="68" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.45"/>
+              <rect x="58" y="83" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.35"/>
+              <rect x="90" y="83" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.35"/>
+              <rect x="58" y="98" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.25"/>
+              <rect x="90" y="98" width="24" height="9" rx="2" fill="#22d3ee" opacity="0.25"/>
+              <!-- Right DB cylinder -->
+              <ellipse cx="315" cy="55" rx="42" ry="12" fill="url(#dbGrad2)" stroke="#a78bfa" stroke-width="1.5"/>
+              <path d="M273 55 L273 135 C273 147 357 147 357 135 L357 55" fill="url(#dbGrad2)" stroke="#a78bfa" stroke-width="1.5" fill-opacity="0.3"/>
+              <path d="M273 135 C273 147 357 147 357 135" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+              <rect x="288" y="68" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.3"/>
+              <rect x="320" y="68" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.3"/>
+              <rect x="288" y="83" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.4"/>
+              <rect x="320" y="83" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.4"/>
+              <rect x="288" y="98" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.45"/>
+              <rect x="320" y="98" width="24" height="9" rx="2" fill="#a78bfa" opacity="0.45"/>
+              <!-- Center migration hub -->
+              <rect x="175" y="73" width="50" height="39" rx="8" fill="#0d1f33" stroke="#22d3ee" stroke-width="1.3"/>
+              <text x="200" y="89" text-anchor="middle" fill="#22d3ee" font-size="11" font-family="Inter,sans-serif" font-weight="800">RPS</text>
+              <circle cx="200" cy="99" r="2" fill="#22d3ee" opacity="0.6"/>
+              <!-- Migration streams -->
+              <line x1="135" y1="86" x2="171" y2="86" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="6 4">
+                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="0.7s" repeatCount="indefinite"/>
+              </line>
+              <line x1="135" y1="97" x2="171" y2="97" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65">
+                <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.9s" repeatCount="indefinite"/>
+              </line>
+              <line x1="229" y1="86" x2="265" y2="86" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="6 4">
+                <animate attributeName="stroke-dashoffset" from="20" to="0" dur="0.7s" repeatCount="indefinite"/>
+              </line>
+              <line x1="229" y1="97" x2="265" y2="97" stroke="#a78bfa" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65">
+                <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.9s" repeatCount="indefinite"/>
+              </line>
+              <!-- Animated data particles -->
+              <circle r="3.5" fill="#22d3ee" opacity="0.9">
+                <animate attributeName="cx" from="130" to="170" dur="1.2s" repeatCount="indefinite"/>
+                <animate attributeName="cy" from="86" to="86" dur="1.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle r="3" fill="#a78bfa" opacity="0.8">
+                <animate attributeName="cx" from="230" to="265" dur="1.4s" repeatCount="indefinite"/>
+                <animate attributeName="cy" from="97" to="97" dur="1.4s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
           </div>
-          <div class="portfolio-info">
+          <div class="project-body">
             <h4>RPS Database Migration</h4>
-            <p>Automated login, navigation, form filling, and screenshot capture for a complex database migration dashboard.</p>
-            <div class="portfolio-tags">
-              <span>Playwright</span>
-              <span>Node.js</span>
-              <span>Chrome DevTools</span>
-            </div>
+            <p>Automated login, navigation, form filling, and screenshot capture for a complex database migration dashboard across multiple environments.</p>
+            <div class="project-tags"><span>Playwright</span><span>Node.js</span><span>Chrome DevTools</span></div>
           </div>
         </div>
-        <div class="portfolio-card">
-          <div class="portfolio-img" style="background:#16213e">
-            <div class="portfolio-placeholder">
-              <span class="pf-icon">🔌</span>
-            </div>
+        <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=300&fit=crop" alt="Terminal SSH Code" loading="lazy">
           </div>
-          <div class="portfolio-info">
+          <div class="project-body">
             <h4>SSH MCP Server</h4>
-            <p>Built an MCP protocol server for remote SSH command execution, fully integrated with AI assistants.</p>
-            <div class="portfolio-tags">
-              <span>Python</span>
-              <span>MCP</span>
-              <span>SSH</span>
-            </div>
+            <p>MCP protocol server for remote SSH command execution, fully integrated with AI assistants for interactive server operations and automation.</p>
+            <div class="project-tags"><span>Python</span><span>MCP</span><span>SSH</span></div>
           </div>
         </div>
-        <div class="portfolio-card">
-          <div class="portfolio-img" style="background:#0f3460">
-            <div class="portfolio-placeholder">
-              <span class="pf-icon">💬</span>
-            </div>
+        <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=300&fit=crop" alt="AI Chat Integration" loading="lazy">
           </div>
-          <div class="portfolio-info">
-            <h4>AI Chat Interface</h4>
-            <p>Full-stack AI chat application with real-time responses, connected to DeepSeek/Claude API.</p>
-            <div class="portfolio-tags">
-              <span>Node.js</span>
-              <span>Express</span>
-              <span>AI API</span>
-            </div>
+          <div class="project-body">
+            <h4>AI Chat Integration</h4>
+            <p>Full-stack AI chat interface with real-time streaming responses, connected to DeepSeek and Claude API for intelligent conversations.</p>
+            <div class="project-tags"><span>Node.js</span><span>Express</span><span>AI API</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Live AI Demo -->
-  <section class="demo" id="demo">
-    <div class="container">
-      <h2 class="section-title">Live AI <span class="gradient-text">Demo</span></h2>
-      <p class="section-sub">Try it yourself — this is exactly the kind of AI integration I build</p>
-      <div class="demo-container">
-        <div class="demo-chat" id="demoChat">
-          <div class="demo-msg bot">
-            <div class="demo-avatar">AI</div>
-            <div class="demo-bubble">Hi! I'm a live AI demo. Ask me anything — code, writing, analysis, or just chat. This is the same API I integrate for clients.</div>
-          </div>
-        </div>
-        <div class="demo-input">
-          <input type="text" id="demoInput" placeholder="Ask me anything..." maxlength="2000">
-          <button id="demoSend">Send</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <h2 class="section-title">Simple <span class="gradient-text">Pricing</span></h2>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3>Basic</h3>
-          <div class="price">$100<span>/project</span></div>
-          <ul>
-            <li>✓ Simple single-task automation</li>
-            <li>✓ One API integration</li>
-            <li>✓ 2-3 day delivery</li>
-            <li>✓ 3 days support</li>
-            <li>✗ Multi-step workflows</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">Order Now</a>
-        </div>
-        <div class="pricing-card pricing-featured">
-          <div class="popular">Most Popular</div>
-          <h3>Standard</h3>
-          <div class="price">$250<span>/project</span></div>
-          <ul>
-            <li>✓ Multi-page/step automation</li>
-            <li>✓ Login & session handling</li>
-            <li>✓ 3-5 day delivery</li>
-            <li>✓ 7 days support</li>
-            <li>✓ Error handling & logging</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">Order Now</a>
-        </div>
-        <div class="pricing-card">
-          <h3>Premium</h3>
-          <div class="price">$500+<span>/project</span></div>
-          <ul>
-            <li>✓ Complex multi-system automation</li>
-            <li>✓ AI integration + automation</li>
-            <li>✓ 7-14 day delivery</li>
-            <li>✓ 30 days support</li>
-            <li>✓ Scheduling & monitoring</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">Contact Me</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-      <p class="section-sub">Tell me about your project and I'll get back to you within 24 hours</p>
-      <form class="contact-form" id="contactForm">
-        <div class="form-group">
-          <input type="text" id="name" placeholder="Your Name" required>
-        </div>
-        <div class="form-group">
-          <input type="email" id="email" placeholder="Your Email" required>
-        </div>
-        <div class="form-group">
-          <textarea id="message" rows="5" placeholder="Describe your project..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-      </form>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 HerryDev. AI & Browser Automation Services.</p>
+      <div class="footer-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:hello@AutoForge.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; 2026 AutoForge. AI-Powered Automation.</p>
     </div>
   </footer>
 
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.140.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
